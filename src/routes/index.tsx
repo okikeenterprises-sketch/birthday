@@ -1,29 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BirthdayPage } from "@/components/birthday/BirthdayPage";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Happy Birthday, Rizz Bender 🎂" },
+      { name: "description", content: "A 3D animated birthday tribute for Rizz Bender — full-stack, web3, devops legend." },
+      { property: "og:title", content: "Happy Birthday, Rizz Bender 🎂" },
+      { property: "og:description", content: "v(this year).0.0 — successfully deployed to production 🚀" },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <BirthdayPage />;
 }

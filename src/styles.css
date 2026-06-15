@@ -97,6 +97,83 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
+/* Birthday site: force dark cyber-glass theme everywhere */
+:root {
+  --background: oklch(0.14 0.03 270);
+  --foreground: oklch(0.98 0.005 250);
+  --card: oklch(0.18 0.04 270);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.18 0.04 270);
+  --popover-foreground: oklch(0.98 0.005 250);
+  --primary: oklch(0.82 0.18 200);
+  --primary-foreground: oklch(0.14 0.03 270);
+  --secondary: oklch(0.72 0.25 330);
+  --secondary-foreground: oklch(0.98 0.005 250);
+  --muted: oklch(0.24 0.03 270);
+  --muted-foreground: oklch(0.75 0.02 260);
+  --accent: oklch(0.88 0.22 140);
+  --accent-foreground: oklch(0.14 0.03 270);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.82 0.18 200);
+
+  --neon-cyan: oklch(0.85 0.18 200);
+  --neon-magenta: oklch(0.72 0.27 330);
+  --neon-lime: oklch(0.9 0.22 140);
+  --gradient-holo: linear-gradient(
+    135deg,
+    oklch(0.85 0.18 200),
+    oklch(0.72 0.27 330) 50%,
+    oklch(0.9 0.22 140)
+  );
+  --shadow-glow: 0 0 60px -10px oklch(0.72 0.27 330 / 0.55);
+}
+
+@theme inline {
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-lime: var(--neon-lime);
+}
+
+@layer base {
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    overflow-x: hidden;
+  }
+}
+
+@keyframes holo-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.holo-text {
+  background: linear-gradient(
+    120deg,
+    oklch(0.85 0.18 200),
+    oklch(0.72 0.27 330),
+    oklch(0.9 0.22 140),
+    oklch(0.85 0.18 200)
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo-shift 6s ease-in-out infinite;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+}
+
 .dark {
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
